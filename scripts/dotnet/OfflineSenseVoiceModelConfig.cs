@@ -12,6 +12,7 @@ namespace SherpaOnnx
             Model = "";
             Language = "";
             UseInverseTextNormalization = 0;
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Model;
@@ -20,5 +21,7 @@ namespace SherpaOnnx
         public string Language;
 
         public int UseInverseTextNormalization;
+
+        public QnnConfig QnnConfig;
     }
 }

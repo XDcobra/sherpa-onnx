@@ -32,6 +32,29 @@ extern "C" {
     pub fn SherpaOnnxFileExists(filename: *const c_char) -> i32;
 }
 
+/// Configuration of the Qualcomm QNN backend; used only with the `qnn`
+/// provider.
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct QnnConfig {
+    pub backend_lib: *const c_char,
+    pub context_binary: *const c_char,
+    pub system_lib: *const c_char,
+    pub htp_perf_mode: i32,
+}
+
+impl QnnConfig {
+    /// A configuration with all fields unset.
+    pub const fn empty() -> Self {
+        Self {
+            backend_lib: std::ptr::null(),
+            context_binary: std::ptr::null(),
+            system_lib: std::ptr::null(),
+            htp_perf_mode: 0,
+        }
+    }
+}
+
 pub mod audio_tagging;
 pub mod forced_alignment;
 pub mod kaldi;

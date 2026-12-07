@@ -15,6 +15,13 @@
 
 namespace sherpa_onnx::cxx {
 
+static void CopyQnnConfig(const QnnConfig &src, SherpaOnnxQnnConfig *dst) {
+  dst->backend_lib = src.backend_lib.c_str();
+  dst->context_binary = src.context_binary.c_str();
+  dst->system_lib = src.system_lib.c_str();
+  dst->htp_perf_mode = src.htp_perf_mode;
+}
+
 static void FillSpeechDenoiserModelConfig(
     const OfflineSpeechDenoiserModelConfig &src,
     SherpaOnnxOfflineSpeechDenoiserModelConfig *dst) {
@@ -95,6 +102,8 @@ OnlineRecognizer OnlineRecognizer::Create(
 
   c.model_config.transducer.joiner =
       config.model_config.transducer.joiner.c_str();
+  CopyQnnConfig(config.model_config.transducer.qnn_config,
+                &c.model_config.transducer.qnn_config);
 
   c.model_config.paraformer.encoder =
       config.model_config.paraformer.encoder.c_str();
@@ -273,11 +282,17 @@ static SherpaOnnxOfflineRecognizerConfig Convert(
 
   c.model_config.transducer.joiner =
       config.model_config.transducer.joiner.c_str();
+  CopyQnnConfig(config.model_config.transducer.qnn_config,
+                &c.model_config.transducer.qnn_config);
 
   c.model_config.paraformer.model =
       config.model_config.paraformer.model.c_str();
+  CopyQnnConfig(config.model_config.paraformer.qnn_config,
+                &c.model_config.paraformer.qnn_config);
 
   c.model_config.nemo_ctc.model = config.model_config.nemo_ctc.model.c_str();
+  CopyQnnConfig(config.model_config.nemo_ctc.qnn_config,
+                &c.model_config.nemo_ctc.qnn_config);
 
   c.model_config.whisper.encoder = config.model_config.whisper.encoder.c_str();
 
@@ -296,6 +311,8 @@ static SherpaOnnxOfflineRecognizerConfig Convert(
 
   c.model_config.whisper.enable_segment_timestamps =
       config.model_config.whisper.enable_segment_timestamps;
+  CopyQnnConfig(config.model_config.whisper.qnn_config,
+                &c.model_config.whisper.qnn_config);
 
   c.model_config.tdnn.model = config.model_config.tdnn.model.c_str();
 
@@ -322,6 +339,8 @@ static SherpaOnnxOfflineRecognizerConfig Convert(
       config.model_config.sense_voice.language.c_str();
 
   c.model_config.sense_voice.use_itn = config.model_config.sense_voice.use_itn;
+  CopyQnnConfig(config.model_config.sense_voice.qnn_config,
+                &c.model_config.sense_voice.qnn_config);
 
   c.model_config.moonshine.preprocessor =
       config.model_config.moonshine.preprocessor.c_str();
@@ -337,6 +356,10 @@ static SherpaOnnxOfflineRecognizerConfig Convert(
 
   c.model_config.moonshine.merged_decoder =
       config.model_config.moonshine.merged_decoder.c_str();
+  c.model_config.moonshine.decoder =
+      config.model_config.moonshine.decoder.c_str();
+  CopyQnnConfig(config.model_config.moonshine.qnn_config,
+                &c.model_config.moonshine.qnn_config);
 
   c.model_config.fire_red_asr.encoder =
       config.model_config.fire_red_asr.encoder.c_str();
@@ -348,6 +371,8 @@ static SherpaOnnxOfflineRecognizerConfig Convert(
 
   c.model_config.zipformer_ctc.model =
       config.model_config.zipformer_ctc.model.c_str();
+  CopyQnnConfig(config.model_config.zipformer_ctc.qnn_config,
+                &c.model_config.zipformer_ctc.qnn_config);
 
   c.model_config.canary.encoder = config.model_config.canary.encoder.c_str();
 
@@ -803,6 +828,8 @@ KeywordSpotter KeywordSpotter::Create(const KeywordSpotterConfig &config) {
       config.model_config.transducer.decoder.c_str();
   c.model_config.transducer.joiner =
       config.model_config.transducer.joiner.c_str();
+  CopyQnnConfig(config.model_config.transducer.qnn_config,
+                &c.model_config.transducer.qnn_config);
   c.feat_config.feature_dim = config.feat_config.feature_dim;
 
   c.model_config.paraformer.encoder =

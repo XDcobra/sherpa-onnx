@@ -15,6 +15,7 @@ namespace SherpaOnnx
             Encoder = "";
             Decoder = "";
             Joiner = "";
+            QnnConfig = new QnnConfig();
         }
 
         [MarshalAs(UnmanagedType.LPStr)]
@@ -25,6 +26,8 @@ namespace SherpaOnnx
 
         [MarshalAs(UnmanagedType.LPStr)]
         public string Joiner;
+
+        public QnnConfig QnnConfig;
     }
 
 }

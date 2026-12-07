@@ -19,6 +19,8 @@ namespace SherpaOnnx
             UncachedDecoder = "";
             CachedDecoder = "";
             MergedDecoder = "";
+            Decoder = "";
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Preprocessor;
@@ -34,5 +36,10 @@ namespace SherpaOnnx
 
         [MarshalAs(UnmanagedType.LPStr)]
         public string MergedDecoder;
+
+        [MarshalAs(UnmanagedType.LPStr)]
+        public string Decoder;
+
+        public QnnConfig QnnConfig;
     }
 }

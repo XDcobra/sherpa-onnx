@@ -181,6 +181,31 @@ SHERPA_ONNX_API const char *SherpaOnnxGetOnnxruntimeVersionStr();
 SHERPA_ONNX_API int32_t SherpaOnnxFileExists(const char *filename);
 
 /**
+ * @brief Configuration for the Qualcomm QNN backend.
+ *
+ * It is used only when the provider is "qnn". Zero-initialize it and set
+ * only the fields you need. Unset (NULL) strings are treated as empty.
+ */
+typedef struct SherpaOnnxQnnConfig {
+  /** Path to the backend library, e.g., /some/path/to/libQnnHtp.so. */
+  const char *backend_lib;
+  /**
+   * Path to a context binary. If it exists, @c system_lib must also be set
+   * and the model library is ignored. If it does not exist, the context
+   * binary is saved to this path. Models with several QNN components accept
+   * several comma-separated paths.
+   */
+  const char *context_binary;
+  /** Path to libQnnSystem.so. Needed only if @c context_binary exists. */
+  const char *system_lib;
+  /**
+   * Non-zero to pin the Qualcomm HTP to its maximum clocks. Useful only for
+   * latency-critical autoregressive decoders.
+   */
+  int32_t htp_perf_mode;
+} SherpaOnnxQnnConfig;
+
+/**
  * @brief Configuration for a streaming transducer model.
  *
  * Please refer to
@@ -194,6 +219,8 @@ typedef struct SherpaOnnxOnlineTransducerModelConfig {
   const char *decoder;
   /** Path to the joiner ONNX model. */
   const char *joiner;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOnlineTransducerModelConfig;
 
 /**
@@ -890,18 +917,24 @@ typedef struct SherpaOnnxOfflineTransducerModelConfig {
   const char *decoder;
   /** Path to the joiner ONNX model. */
   const char *joiner;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineTransducerModelConfig;
 
 /** @brief Configuration for a non-streaming Paraformer model. */
 typedef struct SherpaOnnxOfflineParaformerModelConfig {
   /** Path to the ONNX model. */
   const char *model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineParaformerModelConfig;
 
 /** @brief Configuration for a non-streaming NeMo CTC model. */
 typedef struct SherpaOnnxOfflineNemoEncDecCtcModelConfig {
   /** Path to the ONNX model. */
   const char *model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineNemoEncDecCtcModelConfig;
 
 /**
@@ -924,6 +957,8 @@ typedef struct SherpaOnnxOfflineWhisperModelConfig {
 
   /** Non-zero to enable Whisper segment-level timestamps. */
   int32_t enable_segment_timestamps;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineWhisperModelConfig;
 
 /** @brief Configuration for a Canary model. */
@@ -986,6 +1021,11 @@ typedef struct SherpaOnnxOfflineMoonshineModelConfig {
   const char *cached_decoder;
   /** Path to the merged decoder ONNX model. */
   const char *merged_decoder;
+  /** Path to the decoder model library or context binary. Used only with the
+   * "qnn" provider. */
+  const char *decoder;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineMoonshineModelConfig;
 
 /** @brief Configuration for a TDNN model. */
@@ -1010,6 +1050,8 @@ typedef struct SherpaOnnxOfflineSenseVoiceModelConfig {
   const char *language;
   /** Non-zero to enable inverse text normalization. */
   int32_t use_itn;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineSenseVoiceModelConfig;
 
 /** @brief Configuration for a Dolphin model. */
@@ -1022,6 +1064,8 @@ typedef struct SherpaOnnxOfflineDolphinModelConfig {
 typedef struct SherpaOnnxOfflineZipformerCtcModelConfig {
   /** Path to the ONNX model. */
   const char *model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  SherpaOnnxQnnConfig qnn_config;
 } SherpaOnnxOfflineZipformerCtcModelConfig;
 
 /** @brief Configuration for an offline WeNet CTC model. */

@@ -62,6 +62,7 @@ impl OnlineTransducerModelConfig {
             encoder: to_c_ptr(&self.encoder, cstrings),
             decoder: to_c_ptr(&self.decoder, cstrings),
             joiner: to_c_ptr(&self.joiner, cstrings),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }

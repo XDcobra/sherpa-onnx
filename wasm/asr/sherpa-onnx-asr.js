@@ -137,8 +137,10 @@ function initSherpaOnnxOnlineTransducerModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 3 * 4;  // 3 pointers
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 7 * 4;  // 3 pointers + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(config.encoder || '', buffer + offset, encoderLen);
@@ -740,8 +742,10 @@ function initSherpaOnnxOfflineTransducerModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 3 * 4;  // 3 pointers
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 7 * 4;  // 3 pointers + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(config.encoder || '', buffer + offset, encoderLen);
@@ -773,8 +777,10 @@ function initSherpaOnnxOfflineParaformerModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 1 * 4;  // 1 pointer
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 5 * 4;  // 1 pointer + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   Module.stringToUTF8(config.model || '', buffer, n);
 
@@ -792,8 +798,10 @@ function initSherpaOnnxOfflineNemoEncDecCtcModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 1 * 4;  // 1 pointer
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 5 * 4;  // 1 pointer + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   Module.stringToUTF8(config.model || '', buffer, n);
 
@@ -830,8 +838,10 @@ function initSherpaOnnxOfflineZipformerCtcModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 1 * 4;  // 1 pointer
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 5 * 4;  // 1 pointer + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   Module.stringToUTF8(config.model || '', buffer, n);
 
@@ -1095,8 +1105,10 @@ function initSherpaOnnxOfflineWhisperModelConfig(config, Module) {
   const n = encoderLen + decoderLen + languageLen + taskLen;
   const buffer = Module._malloc(n);
 
-  const len = 7 * 4;  // 4 pointers + 3 int32
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 11 * 4;  // 4 pointers + 3 int32 + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(config.encoder || '', buffer + offset, encoderLen);
@@ -1195,8 +1207,10 @@ function initSherpaOnnxOfflineMoonshineModelConfig(config, Module) {
       cachedDecoderLen + mergedDecoderLen;
   const buffer = Module._malloc(n);
 
-  const len = 5 * 4;  // 5 pointers
+  // decoder (QNN only) and QnnConfig (3 pointers + 1 int32) are left zero
+  const len = 10 * 4;  // 6 pointers + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(
@@ -1339,8 +1353,10 @@ function initSherpaOnnxOfflineSenseVoiceModelConfig(config, Module) {
   const n = modelLen + languageLen;
   const buffer = Module._malloc(n);
 
-  const len = 3 * 4;  // 2 pointers + 1 int
+  // QnnConfig: 3 pointers + 1 int32, left zero
+  const len = 7 * 4;  // 2 pointers + 1 int + qnn_config
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(config.model || '', buffer + offset, modelLen);

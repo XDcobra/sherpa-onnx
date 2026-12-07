@@ -10,10 +10,10 @@
 
 extern "C" {
 
-static_assert(sizeof(SherpaOnnxOfflineTransducerModelConfig) == 3 * 4, "");
-static_assert(sizeof(SherpaOnnxOfflineParaformerModelConfig) == 4, "");
+static_assert(sizeof(SherpaOnnxOfflineTransducerModelConfig) == 7 * 4, "");
+static_assert(sizeof(SherpaOnnxOfflineParaformerModelConfig) == 5 * 4, "");
 
-static_assert(sizeof(SherpaOnnxOfflineZipformerCtcModelConfig) == 4, "");
+static_assert(sizeof(SherpaOnnxOfflineZipformerCtcModelConfig) == 5 * 4, "");
 static_assert(sizeof(SherpaOnnxOfflineWenetCtcModelConfig) == 4, "");
 static_assert(sizeof(SherpaOnnxOfflineOmnilingualAsrCtcModelConfig) == 4, "");
 static_assert(sizeof(SherpaOnnxOfflineMedAsrCtcModelConfig) == 4, "");
@@ -25,12 +25,12 @@ static_assert(sizeof(SherpaOnnxOfflineCohereTranscribeModelConfig) == 5 * 4,
 static_assert(sizeof(SherpaOnnxOfflineW2vBertCtcModelConfig) == 4, "");
 static_assert(sizeof(SherpaOnnxKaldiModelConfig) == 4, "");
 static_assert(sizeof(SherpaOnnxOfflineDolphinModelConfig) == 4, "");
-static_assert(sizeof(SherpaOnnxOfflineNemoEncDecCtcModelConfig) == 4, "");
-static_assert(sizeof(SherpaOnnxOfflineWhisperModelConfig) == 7 * 4, "");
+static_assert(sizeof(SherpaOnnxOfflineNemoEncDecCtcModelConfig) == 5 * 4, "");
+static_assert(sizeof(SherpaOnnxOfflineWhisperModelConfig) == 11 * 4, "");
 static_assert(sizeof(SherpaOnnxOfflineFireRedAsrModelConfig) == 2 * 4, "");
-static_assert(sizeof(SherpaOnnxOfflineMoonshineModelConfig) == 5 * 4, "");
+static_assert(sizeof(SherpaOnnxOfflineMoonshineModelConfig) == 10 * 4, "");
 static_assert(sizeof(SherpaOnnxOfflineTdnnModelConfig) == 4, "");
-static_assert(sizeof(SherpaOnnxOfflineSenseVoiceModelConfig) == 3 * 4, "");
+static_assert(sizeof(SherpaOnnxOfflineSenseVoiceModelConfig) == 7 * 4, "");
 static_assert(sizeof(SherpaOnnxOfflineCanaryModelConfig) == 5 * 4, "");
 static_assert(sizeof(SherpaOnnxOfflineLMConfig) == 2 * 4, "");
 static_assert(sizeof(SherpaOnnxForcedAlignmentOptions) == 5 * 4, "");

@@ -10,9 +10,12 @@ namespace SherpaOnnx
         public OfflineParaformerModelConfig()
         {
             Model = "";
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Model;
+
+        public QnnConfig QnnConfig;
     }
 
 }

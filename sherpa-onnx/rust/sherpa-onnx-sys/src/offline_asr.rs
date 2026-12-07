@@ -11,18 +11,21 @@ pub struct OfflineTransducerModelConfig {
     pub encoder: *const c_char,
     pub decoder: *const c_char,
     pub joiner: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct OfflineParaformerModelConfig {
     pub model: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct OfflineNemoEncDecCtcModelConfig {
     pub model: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
@@ -35,6 +38,7 @@ pub struct OfflineWhisperModelConfig {
     pub tail_paddings: i32,
     pub enable_token_timestamps: i32,
     pub enable_segment_timestamps: i32,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
@@ -62,6 +66,8 @@ pub struct OfflineMoonshineModelConfig {
     pub uncached_decoder: *const c_char,
     pub cached_decoder: *const c_char,
     pub merged_decoder: *const c_char,
+    pub decoder: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
@@ -83,6 +89,7 @@ pub struct OfflineSenseVoiceModelConfig {
     pub model: *const c_char,
     pub language: *const c_char,
     pub use_itn: i32,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]
@@ -95,6 +102,7 @@ pub struct OfflineDolphinModelConfig {
 #[derive(Debug, Copy, Clone)]
 pub struct OfflineZipformerCtcModelConfig {
     pub model: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]

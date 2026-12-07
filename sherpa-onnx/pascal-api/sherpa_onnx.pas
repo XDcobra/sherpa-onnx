@@ -993,10 +993,18 @@ type
 
   PSherpaOnnxWave = ^SherpaOnnxWave;
 
+  SherpaOnnxQnnConfig = record
+    BackendLib: PAnsiChar;
+    ContextBinary: PAnsiChar;
+    SystemLib: PAnsiChar;
+    HtpPerfMode: cint32;
+  end;
+
   SherpaOnnxOnlineTransducerModelConfig = record
     Encoder: PAnsiChar;
     Decoder: PAnsiChar;
     Joiner: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOnlineParaformerModelConfig = record
     Encoder: PAnsiChar;
@@ -1076,18 +1084,22 @@ type
     Encoder: PAnsiChar;
     Decoder: PAnsiChar;
     Joiner: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineParaformerModelConfig = record
     Model: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineNemoEncDecCtcModelConfig = record
     Model: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineDolphinModelConfig = record
     Model: PAnsiChar;
   end;
   SherpaOnnxOfflineZipformerCtcModelConfig = record
     Model: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineWenetCtcModelConfig = record
     Model: PAnsiChar;
@@ -1139,6 +1151,7 @@ type
     TailPaddings: cint32;
     EnableTokenTimestamps: cint32;
     EnableSegmentTimestamps: cint32;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineCanaryModelConfig = record
     Encoder: PAnsiChar;
@@ -1164,6 +1177,8 @@ type
     UncachedDecoder: PAnsiChar;
     CachedDecoder: PAnsiChar;
     MergedDecoder: PAnsiChar;
+    Decoder: PAnsiChar;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineTdnnModelConfig = record
     Model: PAnsiChar;
@@ -1176,6 +1191,7 @@ type
     Model: PAnsiChar;
     Language: PAnsiChar;
     UseItn: cint32;
+    QnnConfig: SherpaOnnxQnnConfig;
   end;
   SherpaOnnxOfflineModelConfig = record
     Transducer: SherpaOnnxOfflineTransducerModelConfig;

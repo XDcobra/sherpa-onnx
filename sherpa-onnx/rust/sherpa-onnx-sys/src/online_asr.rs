@@ -11,6 +11,7 @@ pub struct OnlineTransducerModelConfig {
     pub encoder: *const c_char,
     pub decoder: *const c_char,
     pub joiner: *const c_char,
+    pub qnn_config: crate::QnnConfig,
 }
 
 #[repr(C)]

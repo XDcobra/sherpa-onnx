@@ -55,6 +55,25 @@
 namespace sherpa_onnx::cxx {
 
 // ============================================================================
+// Common
+// ============================================================================
+/** @brief Qualcomm QNN backend configuration. Used only with the "qnn"
+ * provider. */
+struct QnnConfig {
+  /** Path to the backend library, e.g., /some/path/to/libQnnHtp.so. */
+  std::string backend_lib;
+  /** Path to a context binary. If it exists, `system_lib` must also be set.
+   * If it does not exist, the context binary is saved to this path. Models
+   * with several QNN components accept several comma-separated paths. */
+  std::string context_binary;
+  /** Path to libQnnSystem.so. Needed only if `context_binary` exists. */
+  std::string system_lib;
+  /** Pin the Qualcomm HTP to its maximum clocks. Useful only for
+   * latency-critical autoregressive decoders. */
+  bool htp_perf_mode = false;
+};
+
+// ============================================================================
 // Streaming ASR
 // ============================================================================
 /** @brief Streaming transducer model files. */
@@ -65,6 +84,8 @@ struct OnlineTransducerModelConfig {
   std::string decoder;
   /** Joiner ONNX model. */
   std::string joiner;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Streaming Paraformer model files. */
@@ -445,18 +466,24 @@ struct OfflineTransducerModelConfig {
   std::string decoder;
   /** Joiner ONNX model. */
   std::string joiner;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline Paraformer model file. */
 struct OfflineParaformerModelConfig {
   /** Model ONNX file. */
   std::string model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline NeMo EncDec CTC model file. */
 struct OfflineNemoEncDecCtcModelConfig {
   /** Model ONNX file. */
   std::string model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline Whisper model configuration. */
@@ -475,6 +502,8 @@ struct OfflineWhisperModelConfig {
   bool enable_token_timestamps = false;
   /** Enable segment timestamps in the result JSON. */
   bool enable_segment_timestamps = false;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline Canary model configuration. */
@@ -539,6 +568,8 @@ struct OfflineSenseVoiceModelConfig {
   std::string language;
   /** Enable inverse text normalization. */
   bool use_itn = false;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline Dolphin model file. */
@@ -551,6 +582,8 @@ struct OfflineDolphinModelConfig {
 struct OfflineZipformerCtcModelConfig {
   /** Model ONNX file. */
   std::string model;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline WeNet CTC model file. */
@@ -583,6 +616,11 @@ struct OfflineMoonshineModelConfig {
   std::string cached_decoder;
   /** Merged decoder model file. */
   std::string merged_decoder;
+  /** Decoder model library or context binary. Used only with the "qnn"
+   * provider. */
+  std::string decoder;
+  /** QNN backend configuration. Used only with the "qnn" provider. */
+  QnnConfig qnn_config;
 };
 
 /** @brief Offline FunASR Nano model configuration. */

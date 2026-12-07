@@ -384,18 +384,33 @@ final class SherpaOnnxFeatureConfig extends Struct {
   external int featureDim;
 }
 
+final class SherpaOnnxQnnConfig extends Struct {
+  external Pointer<Utf8> backendLib;
+  external Pointer<Utf8> contextBinary;
+  external Pointer<Utf8> systemLib;
+
+  @Int32()
+  external int htpPerfMode;
+}
+
 final class SherpaOnnxOfflineTransducerModelConfig extends Struct {
   external Pointer<Utf8> encoder;
   external Pointer<Utf8> decoder;
   external Pointer<Utf8> joiner;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineParaformerModelConfig extends Struct {
   external Pointer<Utf8> model;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineNemoEncDecCtcModelConfig extends Struct {
   external Pointer<Utf8> model;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineDolphinModelConfig extends Struct {
@@ -404,6 +419,8 @@ final class SherpaOnnxOfflineDolphinModelConfig extends Struct {
 
 final class SherpaOnnxOfflineZipformerCtcModelConfig extends Struct {
   external Pointer<Utf8> model;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineWenetCtcModelConfig extends Struct {
@@ -492,6 +509,8 @@ final class SherpaOnnxOfflineWhisperModelConfig extends Struct {
 
   @Int32()
   external int enableSegmentTimestamps;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineCanaryModelConfig extends Struct {
@@ -522,6 +541,9 @@ final class SherpaOnnxOfflineMoonshineModelConfig extends Struct {
   external Pointer<Utf8> uncachedDecoder;
   external Pointer<Utf8> cachedDecoder;
   external Pointer<Utf8> mergedDecoder;
+  external Pointer<Utf8> decoder;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineFireRedAsrModelConfig extends Struct {
@@ -539,6 +561,8 @@ final class SherpaOnnxOfflineSenseVoiceModelConfig extends Struct {
 
   @Int32()
   external int useInverseTextNormalization;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOfflineLMConfig extends Struct {
@@ -625,6 +649,8 @@ final class SherpaOnnxOnlineTransducerModelConfig extends Struct {
   external Pointer<Utf8> encoder;
   external Pointer<Utf8> decoder;
   external Pointer<Utf8> joiner;
+
+  external SherpaOnnxQnnConfig qnnConfig;
 }
 
 final class SherpaOnnxOnlineParaformerModelConfig extends Struct {

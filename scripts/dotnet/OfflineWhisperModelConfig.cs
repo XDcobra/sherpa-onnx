@@ -16,6 +16,7 @@ namespace SherpaOnnx
             TailPaddings = -1;
             EnableTokenTimestamps = 0;
             EnableSegmentTimestamps = 0;
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Encoder;
@@ -32,6 +33,8 @@ namespace SherpaOnnx
         public int TailPaddings;
         public int EnableTokenTimestamps;
         public int EnableSegmentTimestamps;
+
+        public QnnConfig QnnConfig;
     }
 
 }

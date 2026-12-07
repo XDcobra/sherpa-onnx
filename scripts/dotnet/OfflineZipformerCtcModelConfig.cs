@@ -11,8 +11,11 @@ namespace SherpaOnnx
         public OfflineZipformerCtcModelConfig()
         {
             Model = "";
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Model;
+
+        public QnnConfig QnnConfig;
     }
 }

@@ -55,6 +55,15 @@
 
 #define SHERPA_ONNX_OR(x, y) (x ? x : y)
 
+static sherpa_onnx::QnnConfig GetQnnConfig(const SherpaOnnxQnnConfig &config) {
+  sherpa_onnx::QnnConfig ans;
+  ans.backend_lib = SHERPA_ONNX_OR(config.backend_lib, "");
+  ans.context_binary = SHERPA_ONNX_OR(config.context_binary, "");
+  ans.system_lib = SHERPA_ONNX_OR(config.system_lib, "");
+  ans.htp_perf_mode = config.htp_perf_mode != 0;
+  return ans;
+}
+
 // Copy a std::string to a new C string; the caller must delete[] it.
 static char *CopyString(const std::string &s) {
   char *ans = new char[s.size() + 1];
@@ -116,6 +125,8 @@ static sherpa_onnx::OnlineRecognizerConfig GetOnlineRecognizerConfig(
 
   recognizer_config.model_config.transducer.joiner =
       SHERPA_ONNX_OR(config->model_config.transducer.joiner, "");
+  recognizer_config.model_config.transducer.qnn_config =
+      GetQnnConfig(config->model_config.transducer.qnn_config);
 
   recognizer_config.model_config.paraformer.encoder =
       SHERPA_ONNX_OR(config->model_config.paraformer.encoder, "");
@@ -485,12 +496,18 @@ static sherpa_onnx::OfflineRecognizerConfig GetOfflineRecognizerConfig(
 
   recognizer_config.model_config.transducer.joiner_filename =
       SHERPA_ONNX_OR(config->model_config.transducer.joiner, "");
+  recognizer_config.model_config.transducer.qnn_config =
+      GetQnnConfig(config->model_config.transducer.qnn_config);
 
   recognizer_config.model_config.paraformer.model =
       SHERPA_ONNX_OR(config->model_config.paraformer.model, "");
+  recognizer_config.model_config.paraformer.qnn_config =
+      GetQnnConfig(config->model_config.paraformer.qnn_config);
 
   recognizer_config.model_config.nemo_ctc.model =
       SHERPA_ONNX_OR(config->model_config.nemo_ctc.model, "");
+  recognizer_config.model_config.nemo_ctc.qnn_config =
+      GetQnnConfig(config->model_config.nemo_ctc.qnn_config);
 
   recognizer_config.model_config.whisper.encoder =
       SHERPA_ONNX_OR(config->model_config.whisper.encoder, "");
@@ -515,6 +532,9 @@ static sherpa_onnx::OfflineRecognizerConfig GetOfflineRecognizerConfig(
 
   recognizer_config.model_config.whisper.enable_segment_timestamps =
       config->model_config.whisper.enable_segment_timestamps;
+
+  recognizer_config.model_config.whisper.qnn_config =
+      GetQnnConfig(config->model_config.whisper.qnn_config);
 
   recognizer_config.model_config.tdnn.model =
       SHERPA_ONNX_OR(config->model_config.tdnn.model, "");
@@ -557,6 +577,8 @@ static sherpa_onnx::OfflineRecognizerConfig GetOfflineRecognizerConfig(
 
   recognizer_config.model_config.sense_voice.use_itn =
       config->model_config.sense_voice.use_itn;
+  recognizer_config.model_config.sense_voice.qnn_config =
+      GetQnnConfig(config->model_config.sense_voice.qnn_config);
 
   recognizer_config.model_config.moonshine.preprocessor =
       SHERPA_ONNX_OR(config->model_config.moonshine.preprocessor, "");
@@ -572,6 +594,10 @@ static sherpa_onnx::OfflineRecognizerConfig GetOfflineRecognizerConfig(
 
   recognizer_config.model_config.moonshine.merged_decoder =
       SHERPA_ONNX_OR(config->model_config.moonshine.merged_decoder, "");
+  recognizer_config.model_config.moonshine.decoder =
+      SHERPA_ONNX_OR(config->model_config.moonshine.decoder, "");
+  recognizer_config.model_config.moonshine.qnn_config =
+      GetQnnConfig(config->model_config.moonshine.qnn_config);
 
   recognizer_config.model_config.fire_red_asr.encoder =
       SHERPA_ONNX_OR(config->model_config.fire_red_asr.encoder, "");
@@ -584,6 +610,8 @@ static sherpa_onnx::OfflineRecognizerConfig GetOfflineRecognizerConfig(
 
   recognizer_config.model_config.zipformer_ctc.model =
       SHERPA_ONNX_OR(config->model_config.zipformer_ctc.model, "");
+  recognizer_config.model_config.zipformer_ctc.qnn_config =
+      GetQnnConfig(config->model_config.zipformer_ctc.qnn_config);
 
   recognizer_config.model_config.canary.encoder =
       SHERPA_ONNX_OR(config->model_config.canary.encoder, "");
@@ -1039,6 +1067,8 @@ static sherpa_onnx::KeywordSpotterConfig GetKeywordSpotterConfig(
       SHERPA_ONNX_OR(config->model_config.transducer.decoder, "");
   spotter_config.model_config.transducer.joiner =
       SHERPA_ONNX_OR(config->model_config.transducer.joiner, "");
+  spotter_config.model_config.transducer.qnn_config =
+      GetQnnConfig(config->model_config.transducer.qnn_config);
 
   spotter_config.model_config.paraformer.encoder =
       SHERPA_ONNX_OR(config->model_config.paraformer.encoder, "");

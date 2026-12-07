@@ -34,8 +34,10 @@ function initSherpaOnnxOnlineTransducerModelConfig(config, Module) {
 
   const buffer = Module._malloc(n);
 
-  const len = 3 * 4;  // 3 pointers
+  // 3 pointers + QnnConfig (3 pointers + 1 int32, left zero)
+  const len = 7 * 4;
   const ptr = Module._malloc(len);
+  Module.HEAPU8.fill(0, ptr, ptr + len);
 
   let offset = 0;
   Module.stringToUTF8(config.encoder, buffer + offset, encoderLen);

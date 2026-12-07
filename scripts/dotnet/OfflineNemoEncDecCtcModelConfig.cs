@@ -13,8 +13,11 @@ namespace SherpaOnnx
         public OfflineNemoEncDecCtcModelConfig()
         {
             Model = "";
+            QnnConfig = new QnnConfig();
         }
         [MarshalAs(UnmanagedType.LPStr)]
         public string Model;
+
+        public QnnConfig QnnConfig;
     }
 }

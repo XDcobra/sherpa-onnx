@@ -19,6 +19,31 @@ public func toCPointer(_ s: String) -> UnsafePointer<Int8>! {
   return UnsafePointer<Int8>(cs)
 }
 
+/// Return an instance of SherpaOnnxQnnConfig.
+///
+/// It is used only if the provider is "qnn".
+///
+/// - Parameters:
+///   - backendLib: Path to the backend library, e.g., /some/path/to/libQnnHtp.so
+///   - contextBinary: Path to a context binary. If it exists, systemLib must also be set.
+///   - systemLib: Path to libQnnSystem.so. Needed only if contextBinary exists.
+///   - htpPerfMode: Pin the Qualcomm HTP to its maximum clocks.
+///
+/// - Returns: Return an instance of SherpaOnnxQnnConfig
+public func sherpaOnnxQnnConfig(
+  backendLib: String = "",
+  contextBinary: String = "",
+  systemLib: String = "",
+  htpPerfMode: Bool = false
+) -> SherpaOnnxQnnConfig {
+  return SherpaOnnxQnnConfig(
+    backend_lib: toCPointer(backendLib),
+    context_binary: toCPointer(contextBinary),
+    system_lib: toCPointer(systemLib),
+    htp_perf_mode: htpPerfMode ? 1 : 0
+  )
+}
+
 /// Return an instance of SherpaOnnxOnlineTransducerModelConfig.
 ///
 /// Please refer to
@@ -29,17 +54,20 @@ public func toCPointer(_ s: String) -> UnsafePointer<Int8>! {
 ///   - encoder: Path to encoder.onnx
 ///   - decoder: Path to decoder.onnx
 ///   - joiner: Path to joiner.onnx
+///   - qnnConfig: Qualcomm QNN backend configuration, used only if the provider is "qnn"
 ///
 /// - Returns: Return an instance of SherpaOnnxOnlineTransducerModelConfig
 public func sherpaOnnxOnlineTransducerModelConfig(
   encoder: String = "",
   decoder: String = "",
-  joiner: String = ""
+  joiner: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOnlineTransducerModelConfig {
   return SherpaOnnxOnlineTransducerModelConfig(
     encoder: toCPointer(encoder),
     decoder: toCPointer(decoder),
-    joiner: toCPointer(joiner)
+    joiner: toCPointer(joiner),
+    qnn_config: qnnConfig
   )
 }
 
@@ -358,28 +386,34 @@ public class SherpaOnnxRecognizer {
 public func sherpaOnnxOfflineTransducerModelConfig(
   encoder: String = "",
   decoder: String = "",
-  joiner: String = ""
+  joiner: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineTransducerModelConfig {
   return SherpaOnnxOfflineTransducerModelConfig(
     encoder: toCPointer(encoder),
     decoder: toCPointer(decoder),
-    joiner: toCPointer(joiner)
+    joiner: toCPointer(joiner),
+    qnn_config: qnnConfig
   )
 }
 
 public func sherpaOnnxOfflineParaformerModelConfig(
-  model: String = ""
+  model: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineParaformerModelConfig {
   return SherpaOnnxOfflineParaformerModelConfig(
-    model: toCPointer(model)
+    model: toCPointer(model),
+    qnn_config: qnnConfig
   )
 }
 
 public func sherpaOnnxOfflineZipformerCtcModelConfig(
-  model: String = ""
+  model: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineZipformerCtcModelConfig {
   return SherpaOnnxOfflineZipformerCtcModelConfig(
-    model: toCPointer(model)
+    model: toCPointer(model),
+    qnn_config: qnnConfig
   )
 }
 
@@ -424,10 +458,12 @@ public func sherpaOnnxOfflineW2vBertCtcModelConfig(
 }
 
 public func sherpaOnnxOfflineNemoEncDecCtcModelConfig(
-  model: String = ""
+  model: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineNemoEncDecCtcModelConfig {
   return SherpaOnnxOfflineNemoEncDecCtcModelConfig(
-    model: toCPointer(model)
+    model: toCPointer(model),
+    qnn_config: qnnConfig
   )
 }
 
@@ -446,7 +482,8 @@ public func sherpaOnnxOfflineWhisperModelConfig(
   task: String = "transcribe",
   tailPaddings: Int = -1,
   enableTokenTimestamps: Bool = false,
-  enableSegmentTimestamps: Bool = false
+  enableSegmentTimestamps: Bool = false,
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineWhisperModelConfig {
   return SherpaOnnxOfflineWhisperModelConfig(
     encoder: toCPointer(encoder),
@@ -455,7 +492,8 @@ public func sherpaOnnxOfflineWhisperModelConfig(
     task: toCPointer(task),
     tail_paddings: Int32(tailPaddings),
     enable_token_timestamps: enableTokenTimestamps ? 1 : 0,
-    enable_segment_timestamps: enableSegmentTimestamps ? 1 : 0
+    enable_segment_timestamps: enableSegmentTimestamps ? 1 : 0,
+    qnn_config: qnnConfig
   )
 }
 
@@ -509,14 +547,18 @@ public func sherpaOnnxOfflineMoonshineModelConfig(
   encoder: String = "",
   uncachedDecoder: String = "",
   cachedDecoder: String = "",
-  mergedDecoder: String = ""
+  mergedDecoder: String = "",
+  decoder: String = "",
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineMoonshineModelConfig {
   return SherpaOnnxOfflineMoonshineModelConfig(
     preprocessor: toCPointer(preprocessor),
     encoder: toCPointer(encoder),
     uncached_decoder: toCPointer(uncachedDecoder),
     cached_decoder: toCPointer(cachedDecoder),
-    merged_decoder: toCPointer(mergedDecoder)
+    merged_decoder: toCPointer(mergedDecoder),
+    decoder: toCPointer(decoder),
+    qnn_config: qnnConfig
   )
 }
 
@@ -557,12 +599,14 @@ public func sherpaOnnxOfflineTdnnModelConfig(
 public func sherpaOnnxOfflineSenseVoiceModelConfig(
   model: String = "",
   language: String = "",
-  useInverseTextNormalization: Bool = false
+  useInverseTextNormalization: Bool = false,
+  qnnConfig: SherpaOnnxQnnConfig = sherpaOnnxQnnConfig()
 ) -> SherpaOnnxOfflineSenseVoiceModelConfig {
   return SherpaOnnxOfflineSenseVoiceModelConfig(
     model: toCPointer(model),
     language: toCPointer(language),
-    use_itn: useInverseTextNormalization ? 1 : 0
+    use_itn: useInverseTextNormalization ? 1 : 0,
+    qnn_config: qnnConfig
   )
 }
 

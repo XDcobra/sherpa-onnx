@@ -62,6 +62,7 @@ impl OfflineTransducerModelConfig {
             encoder: to_c_ptr(&self.encoder, cstrings),
             decoder: to_c_ptr(&self.decoder, cstrings),
             joiner: to_c_ptr(&self.joiner, cstrings),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -77,6 +78,7 @@ impl OfflineParaformerModelConfig {
     fn to_sys(&self, cstrings: &mut Vec<CString>) -> sys::OfflineParaformerModelConfig {
         sys::OfflineParaformerModelConfig {
             model: to_c_ptr(&self.model, cstrings),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -92,6 +94,7 @@ impl OfflineNemoEncDecCtcModelConfig {
     fn to_sys(&self, cstrings: &mut Vec<CString>) -> sys::OfflineNemoEncDecCtcModelConfig {
         sys::OfflineNemoEncDecCtcModelConfig {
             model: to_c_ptr(&self.model, cstrings),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -119,6 +122,7 @@ impl OfflineWhisperModelConfig {
             tail_paddings: self.tail_paddings,
             enable_token_timestamps: self.enable_token_timestamps as i32,
             enable_segment_timestamps: self.enable_segment_timestamps as i32,
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -188,6 +192,8 @@ impl OfflineMoonshineModelConfig {
             uncached_decoder: to_c_ptr(&self.uncached_decoder, cstrings),
             cached_decoder: to_c_ptr(&self.cached_decoder, cstrings),
             merged_decoder: to_c_ptr(&self.merged_decoder, cstrings),
+            decoder: std::ptr::null(),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -246,6 +252,7 @@ impl OfflineSenseVoiceModelConfig {
             model: to_c_ptr(&self.model, cstrings),
             language: to_c_ptr(&self.language, cstrings),
             use_itn: self.use_itn as i32,
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
@@ -276,6 +283,7 @@ impl OfflineZipformerCtcModelConfig {
     fn to_sys(&self, cstrings: &mut Vec<CString>) -> sys::OfflineZipformerCtcModelConfig {
         sys::OfflineZipformerCtcModelConfig {
             model: to_c_ptr(&self.model, cstrings),
+            qnn_config: sys::QnnConfig::empty(),
         }
     }
 }
